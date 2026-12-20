@@ -4,7 +4,7 @@ Capstone project: **Arduino UNO (ATmega328P) + custom complementary PWM slice (V
 
 - **Authors:** Md Numan Raza, Mantasha Ali, Mrinal Vishwakarma
 - **Institution:** Quantum University, Roorkee, Uttarakhand
-- **Wokwi project (public):** WOKWI_LINK_HERE
+- **Wokwi project (public):** https://wokwi.com/projects/483910081724301313
 
 ## 1. Summary
 | Item | Result |
