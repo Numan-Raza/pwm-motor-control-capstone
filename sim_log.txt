@@ -1,0 +1,25 @@
+VCD info: dumpfile sim/wave.vcd opened for output.
+TC_01 Power-on reset, outputs safe ... PASS
+TC_02 Disabled slice stays off ... PASS
+TC_03 0% duty: high side never on ... PASS
+TC_04 50% duty, complementary, DT=4 ... 
+    [info] 50%: hi=123 lo=123 dead=10 mingap=5
+PASS
+TC_05 Duty update applies at period wrap ... PASS
+TC_06 Programmable dead-time (DT=2 and DT=10) ... 
+    [info] DT sweep ok, last dead=22
+PASS
+TC_07 E-stop forces both outputs low <=3 clk ... 
+    [info] e-stop response = 3 clk (188 ns)
+PASS
+TC_08 Fault latched after e-stop released ... PASS
+TC_09 Clear fault and resume PWM ... PASS
+
+==== SUMMARY ====
+Test cases : 9
+Passed     : 9
+Failed     : 0
+Assertions: 24 passed, 0 failed
+Overlap cycles (H&L) : 0
+ALL TESTS PASSED
+tb/tb_pwm_slice.v:97: $finish called at 446281250 (1ps)

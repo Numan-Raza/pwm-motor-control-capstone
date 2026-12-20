@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "author": "Md Numan Raza, Mantasha Ali, Mrinal Vishwakarma",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": -110, "left": 150, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot2", "top": -110, "left": 260, "attrs": {} },
+    { "type": "wokwi-servo", "id": "servo1", "top": -140, "left": 380, "attrs": {} },
+    { "type": "wokwi-pushbutton", "id": "btn1", "top": 220, "left": 150, "attrs": { "color": "red", "label": "E-STOP" } },
+    { "type": "wokwi-logic-analyzer", "id": "logic1", "top": 240, "left": 300,
+      "attrs": { "bufferSize": "1000000", "filename": "pwm_capture", "channelNames": "PWM_H,PWM_L,ESTOP" } }
+  ],
+  "connections": [
+    [ "pot1:VCC", "uno:5V", "red", [] ],
+    [ "pot1:GND", "uno:GND.2", "black", [] ],
+    [ "pot1:SIG", "uno:A0", "green", [] ],
+    [ "pot2:VCC", "uno:5V", "red", [] ],
+    [ "pot2:GND", "uno:GND.2", "black", [] ],
+    [ "pot2:SIG", "uno:A1", "blue", [] ],
+    [ "servo1:V+", "uno:5V", "red", [] ],
+    [ "servo1:GND", "uno:GND.2", "black", [] ],
+    [ "servo1:PWM", "uno:9", "orange", [] ],
+    [ "btn1:1.l", "uno:2", "yellow", [] ],
+    [ "btn1:2.l", "uno:GND.1", "black", [] ],
+    [ "logic1:D0", "uno:11", "green", [] ],
+    [ "logic1:D1", "uno:3", "blue", [] ],
+    [ "logic1:D2", "uno:2", "yellow", [] ],
+    [ "logic1:GND", "uno:GND.3", "black", [] ]
+  ],
+  "dependencies": {}
+}

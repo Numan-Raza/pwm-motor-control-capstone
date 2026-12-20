@@ -1,0 +1,10 @@
+read_verilog rtl/pwm_slice.v
+hierarchy -check -top pwm_slice
+proc; flatten; opt
+synth -top pwm_slice
+dfflibmap -liberty syn/mini_dff.lib
+abc -g AND,NAND,OR,NOR,XOR,XNOR,ANDNOT,ORNOT,MUX
+opt_clean -purge
+tee -o syn/area_report.txt stat
+ltp -noff
+write_verilog -noattr syn/pwm_slice_netlist.v

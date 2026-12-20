@@ -1,0 +1,2 @@
+library(mini){ cell(DFF_R){ area:1; ff(IQ,IQN){clocked_on:"CLK"; next_state:"D"; clear:"!RST_N";}
+ pin(CLK){direction:input;} pin(D){direction:input;} pin(RST_N){direction:input;} pin(Q){direction:output; function:"IQ";} } }

@@ -1,0 +1,1155 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+
+-- Executing script file `syn/synth.ys' --
+
+1. Executing Verilog-2005 frontend: rtl/pwm_slice.v
+Parsing Verilog input from `rtl/pwm_slice.v' to AST representation.
+Generating RTLIL representation for module `\pwm_slice'.
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \pwm_slice
+
+2.2. Analyzing design hierarchy..
+Top module:  \pwm_slice
+Removed 0 unused modules.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 3 switch rules as full_case in process $rtl/pwm_slice.v:61$proc$24 in module pwm_slice.
+Marked 9 switch rules as full_case in process $rtl/pwm_slice.v:46$proc$11 in module pwm_slice.
+Marked 2 switch rules as full_case in process $rtl/pwm_slice.v:31$proc$4 in module pwm_slice.
+Marked 1 switch rules as full_case in process $rtl/pwm_slice.v:24$proc$1 in module pwm_slice.
+Removed a total of 0 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 6 redundant assignments.
+Promoted 1 assignment to connection.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\pwm_slice.$rtl/pwm_slice.v:61$proc$24'.
+Found async reset \rst_n in `\pwm_slice.$rtl/pwm_slice.v:31$proc$4'.
+Found async reset \rst_n in `\pwm_slice.$rtl/pwm_slice.v:24$proc$1'.
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~15 debug messages>
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\pwm_slice.$rtl/pwm_slice.v:61$proc$24'.
+     1/5: $0\pwm_l[0:0]
+     2/5: $0\pwm_h[0:0]
+     3/5: $0\state[2:0]
+     4/5: $0\fault_lat[0:0]
+     5/5: $0\dtc[7:0]
+Creating decoders for process `\pwm_slice.$rtl/pwm_slice.v:46$proc$11'.
+     1/9: $9\nstate[2:0]
+     2/9: $8\nstate[2:0]
+     3/9: $7\nstate[2:0]
+     4/9: $6\nstate[2:0]
+     5/9: $5\nstate[2:0]
+     6/9: $4\nstate[2:0]
+     7/9: $3\nstate[2:0]
+     8/9: $2\nstate[2:0]
+     9/9: $1\nstate[2:0]
+Creating decoders for process `\pwm_slice.$rtl/pwm_slice.v:31$proc$4'.
+     1/2: $0\cnt[7:0]
+     2/2: $0\duty_act[7:0]
+Creating decoders for process `\pwm_slice.$rtl/pwm_slice.v:24$proc$1'.
+     1/2: $0\es2[0:0]
+     2/2: $0\es1[0:0]
+
+3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\pwm_slice.\nstate' from process `\pwm_slice.$rtl/pwm_slice.v:46$proc$11'.
+
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\pwm_slice.\pwm_h' using process `\pwm_slice.$rtl/pwm_slice.v:61$proc$24'.
+  created $adff cell `$procdff$130' with positive edge clock and positive level reset.
+Creating register for signal `\pwm_slice.\pwm_l' using process `\pwm_slice.$rtl/pwm_slice.v:61$proc$24'.
+  created $adff cell `$procdff$135' with positive edge clock and positive level reset.
+Creating register for signal `\pwm_slice.\state' using process `\pwm_slice.$rtl/pwm_slice.v:61$proc$24'.
+  created $adff cell `$procdff$140' with positive edge clock and positive level reset.
+Creating register for signal `\pwm_slice.\dtc' using process `\pwm_slice.$rtl/pwm_slice.v:61$proc$24'.
+  created $adff cell `$procdff$145' with positive edge clock and positive level reset.
+Creating register for signal `\pwm_slice.\fault_lat' using process `\pwm_slice.$rtl/pwm_slice.v:61$proc$24'.
+  created $adff cell `$procdff$150' with positive edge clock and positive level reset.
+Creating register for signal `\pwm_slice.\cnt' using process `\pwm_slice.$rtl/pwm_slice.v:31$proc$4'.
+  created $adff cell `$procdff$155' with positive edge clock and positive level reset.
+Creating register for signal `\pwm_slice.\duty_act' using process `\pwm_slice.$rtl/pwm_slice.v:31$proc$4'.
+  created $adff cell `$procdff$160' with positive edge clock and positive level reset.
+Creating register for signal `\pwm_slice.\es1' using process `\pwm_slice.$rtl/pwm_slice.v:24$proc$1'.
+  created $adff cell `$procdff$165' with positive edge clock and positive level reset.
+Creating register for signal `\pwm_slice.\es2' using process `\pwm_slice.$rtl/pwm_slice.v:24$proc$1'.
+  created $adff cell `$procdff$170' with positive edge clock and positive level reset.
+
+3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 4 empty switches in `\pwm_slice.$rtl/pwm_slice.v:61$proc$24'.
+Removing empty process `pwm_slice.$rtl/pwm_slice.v:61$proc$24'.
+Found and cleaned up 9 empty switches in `\pwm_slice.$rtl/pwm_slice.v:46$proc$11'.
+Removing empty process `pwm_slice.$rtl/pwm_slice.v:46$proc$11'.
+Found and cleaned up 2 empty switches in `\pwm_slice.$rtl/pwm_slice.v:31$proc$4'.
+Removing empty process `pwm_slice.$rtl/pwm_slice.v:31$proc$4'.
+Removing empty process `pwm_slice.$rtl/pwm_slice.v:24$proc$1'.
+Cleaned up 15 empty switches.
+
+3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module pwm_slice.
+<suppressed ~26 debug messages>
+
+4. Executing FLATTEN pass (flatten design).
+
+5. Executing OPT pass (performing simple optimizations).
+
+5.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module pwm_slice.
+
+5.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\pwm_slice'.
+Computing hashes of 88 cells of `\pwm_slice'.
+Finding duplicate cells in `\pwm_slice'.
+Computing hashes of 65 cells of `\pwm_slice'.
+Finding duplicate cells in `\pwm_slice'.
+<suppressed ~69 debug messages>
+Removed a total of 23 cells.
+
+5.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \pwm_slice..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$108.
+    dead port 2/2 on $mux $procmux$97.
+    dead port 2/2 on $mux $procmux$87.
+    dead port 2/2 on $mux $procmux$78.
+    dead port 2/2 on $mux $procmux$70.
+    dead port 2/2 on $mux $procmux$63.
+    dead port 1/2 on $mux $procmux$54.
+Removed 7 multiplexer ports.
+<suppressed ~28 debug messages>
+
+5.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \pwm_slice.
+Performed a total of 0 changes.
+
+5.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\pwm_slice'.
+Computing hashes of 58 cells of `\pwm_slice'.
+Finding duplicate cells in `\pwm_slice'.
+Removed a total of 0 cells.
+
+5.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$145 ($adff) from module pwm_slice (D = $procmux$48_Y, Q = \dtc).
+Adding EN signal on $procdff$160 ($adff) from module pwm_slice (D = $procmux$124_Y, Q = \duty_act).
+Adding EN signal on $procdff$150 ($adff) from module pwm_slice (D = $procmux$43_Y, Q = \fault_lat).
+
+5.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \pwm_slice..
+Removed 3 unused cells and 80 unused wires.
+<suppressed ~4 debug messages>
+
+5.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module pwm_slice.
+<suppressed ~3 debug messages>
+
+5.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \pwm_slice..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~21 debug messages>
+
+5.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \pwm_slice.
+Performed a total of 0 changes.
+
+5.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\pwm_slice'.
+Computing hashes of 58 cells of `\pwm_slice'.
+Finding duplicate cells in `\pwm_slice'.
+Removed a total of 0 cells.
+
+5.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \pwm_slice..
+
+5.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module pwm_slice.
+
+5.16. Finished fast OPT passes. (There is nothing left to do.)
+
+6. Executing SYNTH pass.
+
+6.1. Executing HIERARCHY pass (managing design hierarchy).
+
+6.1.1. Analyzing design hierarchy..
+Top module:  \pwm_slice
+
+6.1.2. Analyzing design hierarchy..
+Top module:  \pwm_slice
+Removed 0 unused modules.
+
+6.2. Executing PROC pass (convert processes to netlists).
+
+6.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+6.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+6.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+6.2.4. Executing PROC_INIT pass (extract init attributes).
+
+6.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+6.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+6.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+6.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+6.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+6.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+6.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+6.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module pwm_slice.
+
+6.3. Executing OPT_EXPR pass (perform const folding).
+Optimizing module pwm_slice.
+
+6.4. Executing CHECK pass (checking for obvious problems).
+Checking module pwm_slice...
+Found and reported 0 problems.
+
+6.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \pwm_slice..
+
+6.6. Executing OPT pass (performing simple optimizations).
+
+6.6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module pwm_slice.
+
+6.6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\pwm_slice'.
+Computing hashes of 58 cells of `\pwm_slice'.
+Finding duplicate cells in `\pwm_slice'.
+Removed a total of 0 cells.
+
+6.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \pwm_slice..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~21 debug messages>
+
+6.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \pwm_slice.
+Performed a total of 0 changes.
+
+6.6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\pwm_slice'.
+Computing hashes of 58 cells of `\pwm_slice'.
+Finding duplicate cells in `\pwm_slice'.
+Removed a total of 0 cells.
+
+6.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \pwm_slice..
+
+6.6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module pwm_slice.
+
+6.6.9. Finished fast OPT passes. (There is nothing left to do.)
+
+6.7. Executing FSM pass (extract and optimize FSM).
+
+6.7.1. Executing FSM_DETECT pass (finding FSMs in design).
+Found FSM state register pwm_slice.state.
+
+6.7.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+Extracting FSM `\state' from module `\pwm_slice'.
+  found $adff cell for state register: $procdff$140
+  root of input selection tree: \nstate
+  found reset state: 3'000 (from async reset)
+  found ctrl input: $procmux$55_CMP
+  found ctrl input: $procmux$52_CMP
+  found ctrl input: $procmux$112_CMP
+  found ctrl input: $procmux$113_CMP
+  found ctrl input: $procmux$114_CMP
+  found ctrl input: $procmux$115_CMP
+  found ctrl input: $procmux$116_CMP
+  found ctrl input: $procmux$109_CMP
+  found ctrl input: $procmux$62_CMP
+  found ctrl input: $procmux$69_CMP
+  found state code: 3'001
+  found ctrl input: \p
+  found state code: 3'100
+  found state code: 3'011
+  found state code: 3'010
+  found ctrl input: $procmux$107_CMP
+  found state code: 3'101
+  found ctrl output: $rtl/pwm_slice.v:57$ne$19_Y
+  found ctrl output: $procmux$112_CMP
+  found ctrl output: $procmux$113_CMP
+  found ctrl output: $procmux$114_CMP
+  found ctrl output: $procmux$115_CMP
+  found ctrl output: $procmux$116_CMP
+  found ctrl output: $procmux$109_CMP
+  ctrl inputs: { $procmux$107_CMP $procmux$69_CMP $procmux$62_CMP $procmux$55_CMP $procmux$52_CMP \p }
+  ctrl outputs: { $procmux$116_CMP $procmux$115_CMP $procmux$114_CMP $procmux$113_CMP $procmux$112_CMP $procmux$109_CMP $rtl/pwm_slice.v:57$ne$19_Y \nstate }
+  transition:      3'000 6'0--00- ->      3'000 10'0000011000
+  transition:      3'000 6'1--00- ->      3'001 10'0000011001
+  transition:      3'000 6'---01- ->      3'000 10'0000011000
+  transition:      3'000 6'---1-- ->      3'101 10'0000011101
+  transition:      3'100 6'-0-00- ->      3'100 10'0001001100
+  transition:      3'100 6'-1-00- ->      3'001 10'0001001001
+  transition:      3'100 6'---01- ->      3'000 10'0001001000
+  transition:      3'100 6'---1-- ->      3'101 10'0001001101
+  transition:      3'010 6'-0-00- ->      3'010 10'0100001010
+  transition:      3'010 6'-1-00- ->      3'011 10'0100001011
+  transition:      3'010 6'---01- ->      3'000 10'0100001000
+  transition:      3'010 6'---1-- ->      3'101 10'0100001101
+  transition:      3'001 6'---000 ->      3'001 10'1000001001
+  transition:      3'001 6'---001 ->      3'010 10'1000001010
+  transition:      3'001 6'---01- ->      3'000 10'1000001000
+  transition:      3'001 6'---1-- ->      3'101 10'1000001101
+  transition:      3'101 6'--000- ->      3'101 10'0000100101
+  transition:      3'101 6'--100- ->      3'000 10'0000100000
+  transition:      3'101 6'---01- ->      3'000 10'0000100000
+  transition:      3'101 6'---1-- ->      3'101 10'0000100101
+  transition:      3'011 6'---000 ->      3'100 10'0010001100
+  transition:      3'011 6'---001 ->      3'011 10'0010001011
+  transition:      3'011 6'---01- ->      3'000 10'0010001000
+  transition:      3'011 6'---1-- ->      3'101 10'0010001101
+
+6.7.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\state$180' from module `\pwm_slice'.
+
+6.7.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \pwm_slice..
+Removed 17 unused cells and 17 unused wires.
+<suppressed ~18 debug messages>
+
+6.7.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\state$180' from module `\pwm_slice'.
+  Removing unused output signal $procmux$113_CMP.
+  Removing unused output signal $procmux$115_CMP.
+
+6.7.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+Recoding FSM `$fsm$\state$180' from module `\pwm_slice' using `auto' encoding:
+  mapping auto encoding to `one-hot` for this FSM.
+  000 -> -----1
+  100 -> ----1-
+  010 -> ---1--
+  001 -> --1---
+  101 -> -1----
+  011 -> 1-----
+
+6.7.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+FSM `$fsm$\state$180' from module `pwm_slice':
+-------------------------------------
+
+  Information on FSM $fsm$\state$180 (\state):
+
+  Number of input signals:    6
+  Number of output signals:   8
+  Number of state bits:       6
+
+  Input signals:
+    0: \p
+    1: $procmux$52_CMP
+    2: $procmux$55_CMP
+    3: $procmux$62_CMP
+    4: $procmux$69_CMP
+    5: $procmux$107_CMP
+
+  Output signals:
+    0: \nstate [0]
+    1: \nstate [1]
+    2: \nstate [2]
+    3: $rtl/pwm_slice.v:57$ne$19_Y
+    4: $procmux$109_CMP
+    5: $procmux$112_CMP
+    6: $procmux$114_CMP
+    7: $procmux$116_CMP
+
+  State encoding:
+    0:   6'-----1  <RESET STATE>
+    1:   6'----1-
+    2:   6'---1--
+    3:   6'--1---
+    4:   6'-1----
+    5:   6'1-----
+
+  Transition Table (state_in, ctrl_in, state_out, ctrl_out):
+      0:     0 6'0--00-   ->     0 8'00011000
+      1:     0 6'---01-   ->     0 8'00011000
+      2:     0 6'1--00-   ->     3 8'00011001
+      3:     0 6'---1--   ->     4 8'00011101
+      4:     1 6'---01-   ->     0 8'00001000
+      5:     1 6'-0-00-   ->     1 8'00001100
+      6:     1 6'-1-00-   ->     3 8'00001001
+      7:     1 6'---1--   ->     4 8'00001101
+      8:     2 6'---01-   ->     0 8'00001000
+      9:     2 6'-0-00-   ->     2 8'00001010
+     10:     2 6'---1--   ->     4 8'00001101
+     11:     2 6'-1-00-   ->     5 8'00001011
+     12:     3 6'---01-   ->     0 8'10001000
+     13:     3 6'---001   ->     2 8'10001010
+     14:     3 6'---000   ->     3 8'10001001
+     15:     3 6'---1--   ->     4 8'10001101
+     16:     4 6'--100-   ->     0 8'00100000
+     17:     4 6'---01-   ->     0 8'00100000
+     18:     4 6'--000-   ->     4 8'00100101
+     19:     4 6'---1--   ->     4 8'00100101
+     20:     5 6'---01-   ->     0 8'01001000
+     21:     5 6'---000   ->     1 8'01001100
+     22:     5 6'---1--   ->     4 8'01001101
+     23:     5 6'---001   ->     5 8'01001011
+
+-------------------------------------
+
+6.7.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+Mapping FSM `$fsm$\state$180' from module `\pwm_slice'.
+
+6.8. Executing OPT pass (performing simple optimizations).
+
+6.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module pwm_slice.
+<suppressed ~15 debug messages>
+
+6.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\pwm_slice'.
+Computing hashes of 101 cells of `\pwm_slice'.
+Finding duplicate cells in `\pwm_slice'.
+Computing hashes of 86 cells of `\pwm_slice'.
+Finding duplicate cells in `\pwm_slice'.
+Computing hashes of 77 cells of `\pwm_slice'.
+Finding duplicate cells in `\pwm_slice'.
+<suppressed ~72 debug messages>
+Removed a total of 24 cells.
+
+6.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \pwm_slice..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~11 debug messages>
+
+6.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \pwm_slice.
+Performed a total of 0 changes.
+
+6.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\pwm_slice'.
+Computing hashes of 77 cells of `\pwm_slice'.
+Finding duplicate cells in `\pwm_slice'.
+Removed a total of 0 cells.
+
+6.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \pwm_slice..
+Removed 0 unused cells and 35 unused wires.
+<suppressed ~1 debug messages>
+
+6.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module pwm_slice.
+
+6.8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \pwm_slice..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~11 debug messages>
+
+6.8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \pwm_slice.
+Performed a total of 0 changes.
+
+6.8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\pwm_slice'.
+Computing hashes of 77 cells of `\pwm_slice'.
+Finding duplicate cells in `\pwm_slice'.
+Removed a total of 0 cells.
+
+6.8.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \pwm_slice..
+
+6.8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module pwm_slice.
+
+6.8.16. Finished fast OPT passes. (There is nothing left to do.)
+
+6.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 7 bits (of 8) from port B of cell pwm_slice.$rtl/pwm_slice.v:35$add$9 ($add).
+Removed top 1 bits (of 2) from port B of cell pwm_slice.$auto$fsm_map.cc:77:implement_pattern_cache$202 ($eq).
+Removed top 1 bits (of 3) from port B of cell pwm_slice.$rtl/pwm_slice.v:68$eq$26 ($eq).
+Removed top 2 bits (of 3) from port B of cell pwm_slice.$rtl/pwm_slice.v:69$eq$27 ($eq).
+Removed top 1 bits (of 3) from port B of cell pwm_slice.$rtl/pwm_slice.v:72$eq$32 ($eq).
+Removed top 7 bits (of 8) from port B of cell pwm_slice.$rtl/pwm_slice.v:74$sub$39 ($sub).
+Removed top 2 bits (of 3) from port B of cell pwm_slice.$auto$fsm_map.cc:77:implement_pattern_cache$277 ($eq).
+
+6.10. Executing PEEPOPT pass (run peephole optimizers).
+
+6.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \pwm_slice..
+
+6.12. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module pwm_slice:
+  creating $macc model for $rtl/pwm_slice.v:74$sub$39 ($sub).
+  creating $macc model for $rtl/pwm_slice.v:35$add$9 ($add).
+  creating $alu model for $macc $rtl/pwm_slice.v:35$add$9.
+  creating $alu model for $macc $rtl/pwm_slice.v:74$sub$39.
+  creating $alu model for $rtl/pwm_slice.v:38$lt$10 ($lt): new $alu
+  creating $alu cell for $rtl/pwm_slice.v:38$lt$10: $auto$alumacc.cc:578:replace_alu$308
+  creating $alu cell for $rtl/pwm_slice.v:74$sub$39: $auto$alumacc.cc:578:replace_alu$313
+  creating $alu cell for $rtl/pwm_slice.v:35$add$9: $auto$alumacc.cc:578:replace_alu$316
+  created 3 $alu and 0 $macc cells.
+
+6.13. Executing SHARE pass (SAT-based resource sharing).
+
+6.14. Executing OPT pass (performing simple optimizations).
+
+6.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module pwm_slice.
+
+6.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\pwm_slice'.
+Computing hashes of 78 cells of `\pwm_slice'.
+Finding duplicate cells in `\pwm_slice'.
+Removed a total of 0 cells.
+
+6.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \pwm_slice..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~11 debug messages>
+
+6.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \pwm_slice.
+Performed a total of 0 changes.
+
+6.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\pwm_slice'.
+Computing hashes of 78 cells of `\pwm_slice'.
+Finding duplicate cells in `\pwm_slice'.
+Removed a total of 0 cells.
+
+6.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \pwm_slice..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+6.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module pwm_slice.
+
+6.14.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.14.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \pwm_slice..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~11 debug messages>
+
+6.14.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \pwm_slice.
+Performed a total of 0 changes.
+
+6.14.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\pwm_slice'.
+Computing hashes of 78 cells of `\pwm_slice'.
+Finding duplicate cells in `\pwm_slice'.
+Removed a total of 0 cells.
+
+6.14.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.14.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \pwm_slice..
+
+6.14.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module pwm_slice.
+
+6.14.16. Finished fast OPT passes. (There is nothing left to do.)
+
+6.15. Executing MEMORY pass.
+
+6.15.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+6.15.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+6.15.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+6.15.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+6.15.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+6.15.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \pwm_slice..
+
+6.15.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+6.15.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+6.15.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \pwm_slice..
+
+6.15.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+6.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \pwm_slice..
+
+6.17. Executing OPT pass (performing simple optimizations).
+
+6.17.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module pwm_slice.
+<suppressed ~6 debug messages>
+
+6.17.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\pwm_slice'.
+Computing hashes of 73 cells of `\pwm_slice'.
+Finding duplicate cells in `\pwm_slice'.
+Removed a total of 0 cells.
+
+6.17.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.17.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \pwm_slice..
+Removed 0 unused cells and 5 unused wires.
+<suppressed ~1 debug messages>
+
+6.17.5. Finished fast OPT passes.
+
+6.18. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+6.19. Executing OPT pass (performing simple optimizations).
+
+6.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module pwm_slice.
+
+6.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\pwm_slice'.
+Computing hashes of 73 cells of `\pwm_slice'.
+Finding duplicate cells in `\pwm_slice'.
+Removed a total of 0 cells.
+
+6.19.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \pwm_slice..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~4 debug messages>
+
+6.19.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \pwm_slice.
+Performed a total of 0 changes.
+
+6.19.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\pwm_slice'.
+Computing hashes of 73 cells of `\pwm_slice'.
+Finding duplicate cells in `\pwm_slice'.
+Removed a total of 0 cells.
+
+6.19.6. Executing OPT_SHARE pass.
+
+6.19.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.19.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \pwm_slice..
+
+6.19.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module pwm_slice.
+
+6.19.10. Finished fast OPT passes. (There is nothing left to do.)
+
+6.20. Executing TECHMAP pass (map to technology primitives).
+
+6.20.1. Executing Verilog-2005 frontend: /share/techmap.v
+Parsing Verilog input from `/share/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+6.20.2. Continuing TECHMAP pass.
+Using template $paramod$a1bc51c02ce12ac21eb18988e83292af48ed7d72\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $adff.
+Using template $paramod$403a3c2fa431a154c52a6a5429d7a6260b5d144f\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $logic_and.
+Using template $paramod$c3cd1564c35d873179656addd6052d7ea8b6d991\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $adffe.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001000 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001000 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using extmapper simplemap for cells of type $or.
+No more expansions possible.
+<suppressed ~424 debug messages>
+
+6.21. Executing OPT pass (performing simple optimizations).
+
+6.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module pwm_slice.
+<suppressed ~198 debug messages>
+
+6.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\pwm_slice'.
+Computing hashes of 312 cells of `\pwm_slice'.
+Finding duplicate cells in `\pwm_slice'.
+Computing hashes of 288 cells of `\pwm_slice'.
+Finding duplicate cells in `\pwm_slice'.
+Computing hashes of 286 cells of `\pwm_slice'.
+Finding duplicate cells in `\pwm_slice'.
+Computing hashes of 285 cells of `\pwm_slice'.
+Finding duplicate cells in `\pwm_slice'.
+<suppressed ~81 debug messages>
+Removed a total of 27 cells.
+
+6.21.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.21.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \pwm_slice..
+Removed 27 unused cells and 208 unused wires.
+<suppressed ~28 debug messages>
+
+6.21.5. Finished fast OPT passes.
+
+6.22. Executing ABC pass (technology mapping using ABC).
+
+6.22.1. Summary of detected clock domains:
+  3 cells in clk=\clk, en=$auto$simple.cc:213:make_patterns_logic$178, arst=!\rst_n, srst={ }
+  172 cells in clk=\clk, en={ }, arst=!\rst_n, srst={ }
+  58 cells in clk=\clk, en=$auto$simple.cc:213:make_patterns_logic$172, arst=!\rst_n, srst={ }
+  25 cells in clk=\clk, en=$auto$simple.cc:213:make_patterns_logic$175, arst=!\rst_n, srst={ }
+
+6.22.2. Extracting gate netlist of module `\pwm_slice' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:213:make_patterns_logic$178, asynchronously reset by !\rst_n
+
+6.22.2.1. Executed ABC.
+Extracted 2 gates and 5 wires to a netlist network with 3 inputs and 2 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+6.22.2.2. Re-integrating ABC results.
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:                OR cells:        1
+ABC RESULTS:        internal signals:        0
+ABC RESULTS:           input signals:        3
+ABC RESULTS:          output signals:        2
+Removing temp directory.
+
+6.22.3. Extracting gate netlist of module `\pwm_slice' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, asynchronously reset by !\rst_n
+
+6.22.3.1. Executed ABC.
+Extracted 154 gates and 182 wires to a netlist network with 27 inputs and 28 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+6.22.3.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       48
+ABC RESULTS:            ANDNOT cells:       10
+ABC RESULTS:              NAND cells:       29
+ABC RESULTS:               NOR cells:        4
+ABC RESULTS:               NOT cells:       12
+ABC RESULTS:                OR cells:       16
+ABC RESULTS:             ORNOT cells:        5
+ABC RESULTS:              XNOR cells:        1
+ABC RESULTS:               XOR cells:        1
+ABC RESULTS:        internal signals:      127
+ABC RESULTS:           input signals:       27
+ABC RESULTS:          output signals:       28
+Removing temp directory.
+
+6.22.4. Extracting gate netlist of module `\pwm_slice' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:213:make_patterns_logic$172, asynchronously reset by !\rst_n
+
+6.22.4.1. Executed ABC.
+Extracted 50 gates and 68 wires to a netlist network with 18 inputs and 10 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+6.22.4.2. Re-integrating ABC results.
+ABC RESULTS:               MUX cells:        8
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:                OR cells:        7
+ABC RESULTS:             ORNOT cells:        1
+ABC RESULTS:              XNOR cells:        7
+ABC RESULTS:        internal signals:       40
+ABC RESULTS:           input signals:       18
+ABC RESULTS:          output signals:       10
+Removing temp directory.
+
+6.22.5. Extracting gate netlist of module `\pwm_slice' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:213:make_patterns_logic$175, asynchronously reset by !\rst_n
+
+6.22.5.1. Executed ABC.
+Extracted 17 gates and 34 wires to a netlist network with 17 inputs and 9 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+6.22.5.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        3
+ABC RESULTS:               NOR cells:        4
+ABC RESULTS:               NOT cells:        8
+ABC RESULTS:                OR cells:        1
+ABC RESULTS:        internal signals:        8
+ABC RESULTS:           input signals:       17
+ABC RESULTS:          output signals:        9
+Removing temp directory.
+Removing global temp directory.
+
+6.23. Executing OPT pass (performing simple optimizations).
+
+6.23.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module pwm_slice.
+
+6.23.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\pwm_slice'.
+Computing hashes of 204 cells of `\pwm_slice'.
+Finding duplicate cells in `\pwm_slice'.
+Removed a total of 0 cells.
+
+6.23.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.23.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \pwm_slice..
+Removed 0 unused cells and 225 unused wires.
+<suppressed ~4 debug messages>
+
+6.23.5. Finished fast OPT passes.
+
+6.24. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `pwm_slice'. Setting top module to pwm_slice.
+
+6.24.1. Analyzing design hierarchy..
+Top module:  \pwm_slice
+
+6.24.2. Analyzing design hierarchy..
+Top module:  \pwm_slice
+Removed 0 unused modules.
+
+6.25. Printing statistics.
+
+=== pwm_slice ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      165 wires
+      233 wire bits
+       17 public wires
+       57 public wire bits
+       10 ports
+       24 port bits
+      204 cells
+       10   $_ANDNOT_
+       51   $_AND_
+       17   $_DFFE_PN0P_
+       17   $_DFF_PN0_
+        1   $_DFF_PN1_
+        8   $_MUX_
+       29   $_NAND_
+        9   $_NOR_
+       22   $_NOT_
+        6   $_ORNOT_
+       25   $_OR_
+        8   $_XNOR_
+        1   $_XOR_
+
+6.26. Executing CHECK pass (checking for obvious problems).
+Checking module pwm_slice...
+Found and reported 0 problems.
+
+7. Executing DFFLIBMAP pass (mapping DFF/DLATCH cells to sequential cells from liberty file).
+  cell DFF_R (noninv, pins=4, area=1.00) is a direct match for cell type $_DFF_PN0_.
+  final dff/dlatch cell mappings:
+    unmapped dff/dlatch cell: $_DFF_N_
+    unmapped dff/dlatch cell: $_DFF_P_
+    unmapped dff/dlatch cell: $_DFF_NN0_
+    unmapped dff/dlatch cell: $_DFF_NN1_
+    unmapped dff/dlatch cell: $_DFF_NP0_
+    unmapped dff/dlatch cell: $_DFF_NP1_
+    \DFF_R _DFF_PN0_ (.CLK( C), .D( D), .Q( Q), .RST_N( R));
+    unmapped dff/dlatch cell: $_DFF_PN1_
+    unmapped dff/dlatch cell: $_DFF_PP0_
+    unmapped dff/dlatch cell: $_DFF_PP1_
+    unmapped dff/dlatch cell: $_DFFE_NN_
+    unmapped dff/dlatch cell: $_DFFE_NP_
+    unmapped dff/dlatch cell: $_DFFE_PN_
+    unmapped dff/dlatch cell: $_DFFE_PP_
+    unmapped dff/dlatch cell: $_DFFSR_NNN_
+    unmapped dff/dlatch cell: $_DFFSR_NNP_
+    unmapped dff/dlatch cell: $_DFFSR_NPN_
+    unmapped dff/dlatch cell: $_DFFSR_NPP_
+    unmapped dff/dlatch cell: $_DFFSR_PNN_
+    unmapped dff/dlatch cell: $_DFFSR_PNP_
+    unmapped dff/dlatch cell: $_DFFSR_PPN_
+    unmapped dff/dlatch cell: $_DFFSR_PPP_
+    unmapped dff/dlatch cell: $_DLATCH_N_
+    unmapped dff/dlatch cell: $_DLATCH_P_
+    unmapped dff/dlatch cell: $_DLATCH_NN0_
+    unmapped dff/dlatch cell: $_DLATCH_NN1_
+    unmapped dff/dlatch cell: $_DLATCH_NP0_
+    unmapped dff/dlatch cell: $_DLATCH_NP1_
+    unmapped dff/dlatch cell: $_DLATCH_PN0_
+    unmapped dff/dlatch cell: $_DLATCH_PN1_
+    unmapped dff/dlatch cell: $_DLATCH_PP0_
+    unmapped dff/dlatch cell: $_DLATCH_PP1_
+    unmapped dff/dlatch cell: $_DLATCHSR_NNN_
+    unmapped dff/dlatch cell: $_DLATCHSR_NNP_
+    unmapped dff/dlatch cell: $_DLATCHSR_NPN_
+    unmapped dff/dlatch cell: $_DLATCHSR_NPP_
+    unmapped dff/dlatch cell: $_DLATCHSR_PNN_
+    unmapped dff/dlatch cell: $_DLATCHSR_PNP_
+    unmapped dff/dlatch cell: $_DLATCHSR_PPN_
+    unmapped dff/dlatch cell: $_DLATCHSR_PPP_
+
+7.1. Executing DFFLEGALIZE pass (convert FFs and LATCHes to types supported by the target).
+Mapping DFF/DLATCH cells in module `\pwm_slice':
+  mapped 35 $_DFF_PN0_ cells to \DFF_R cells.
+
+8. Executing ABC pass (technology mapping using ABC).
+
+8.1. Summary of detected clock domains:
+  223 cells in clk={ }, en={ }, arst={ }, srst={ }
+
+8.2. Extracting gate netlist of module `\pwm_slice' to `<abc-temp-dir>/input.blif'..
+No matching clock domain found. Not extracting any FF cells.
+
+8.2.1. Executed ABC.
+Extracted 188 gates and 238 wires to a netlist network with 50 inputs and 33 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+8.2.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       48
+ABC RESULTS:            ANDNOT cells:       18
+ABC RESULTS:               MUX cells:       16
+ABC RESULTS:              NAND cells:       30
+ABC RESULTS:               NOR cells:        3
+ABC RESULTS:               NOT cells:        4
+ABC RESULTS:                OR cells:       13
+ABC RESULTS:             ORNOT cells:       21
+ABC RESULTS:              XNOR cells:        1
+ABC RESULTS:               XOR cells:        5
+ABC RESULTS:        internal signals:      155
+ABC RESULTS:           input signals:       50
+ABC RESULTS:          output signals:       33
+Removing temp directory.
+Removing global temp directory.
+
+9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \pwm_slice..
+Removed 0 unused cells and 224 unused wires.
+<suppressed ~2 debug messages>
+
+10. Printing statistics.
+
+=== pwm_slice ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      169 wires
+      216 wire bits
+       16 public wires
+       56 public wire bits
+       10 ports
+       24 port bits
+      194 cells
+       18   $_ANDNOT_
+       48   $_AND_
+       16   $_MUX_
+       30   $_NAND_
+        3   $_NOR_
+        4   $_NOT_
+       21   $_ORNOT_
+       13   $_OR_
+        1   $_XNOR_
+        5   $_XOR_
+       35   DFF_R
+
+11. Executing LTP pass (find longest path).
+
+Longest topological path in pwm_slice (length=18):
+    0: \cnt [2]
+    1: $abc$1058$new_n99 (via $abc$1058$blif$1058$15)
+    2: $abc$1058$new_n101 (via $abc$1058$blif$1058$17)
+    3: $abc$1058$new_n102 (via $abc$1058$blif$1058$18)
+    4: $abc$1058$new_n106 (via $abc$1058$blif$1058$22)
+    5: $abc$1058$new_n110 (via $abc$1058$blif$1058$26)
+    6: $abc$1058$new_n114 (via $abc$1058$blif$1058$30)
+    7: $abc$1058$new_n115 (via $abc$1058$blif$1058$31)
+    8: $abc$1058$new_n116 (via $abc$1058$blif$1058$32)
+    9: $abc$1058$new_n120 (via $abc$1058$blif$1058$36)
+   10: $abc$1058$new_n121 (via $abc$1058$blif$1058$37)
+   11: $abc$1058$new_n128 (via $abc$1058$blif$1058$44)
+   12: $abc$1058$new_n148 (via $abc$1058$blif$1058$64)
+   13: $abc$1058$new_n150 (via $abc$1058$blif$1058$66)
+   14: $abc$1058$new_n162 (via $abc$1058$blif$1058$78)
+   15: $abc$1058$new_n163 (via $abc$1058$blif$1058$79)
+   16: $abc$1058$new_n164 (via $abc$1058$blif$1058$80)
+   17: $abc$1058$new_n167 (via $abc$1058$blif$1058$83)
+   18: $abc$1058$auto$rtlil.cc:3445:MuxGate$1021 (via $abc$1058$blif$1058$123)
+
+12. Executing Verilog backend.
+
+12.1. Executing BMUXMAP pass.
+
+12.2. Executing DEMUXMAP pass.
+Dumping module `\pwm_slice'.
+
+End of script. Logfile hash: c71bc2054f, time: 0.26s, user: 0.26s, system: 0.00s
+Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+Time spent: 73% 2x abc (0 sec), 5% 3x read_verilog (0 sec), ...
